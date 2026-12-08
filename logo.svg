@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="SARK MAGELAN">
+  <defs>
+    <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7fe0ff"/>
+      <stop offset="0.5" stop-color="#39c6ff"/>
+      <stop offset="1" stop-color="#1a5fd0"/>
+    </linearGradient>
+    <radialGradient id="core" cx="0.5" cy="0.45" r="0.6">
+      <stop offset="0" stop-color="#16294a"/>
+      <stop offset="1" stop-color="#070b12"/>
+    </radialGradient>
+    <linearGradient id="star" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#bfefff"/>
+      <stop offset="1" stop-color="#39c6ff"/>
+    </linearGradient>
+    <linearGradient id="orbit" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffb547" stop-opacity="0"/>
+      <stop offset="0.35" stop-color="#ffb547"/>
+      <stop offset="1" stop-color="#ffd34d"/>
+    </linearGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="2.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- coque hexagonale -->
+  <polygon points="64,6 114,35 114,93 64,122 14,93 14,35" fill="url(#core)" stroke="url(#rim)" stroke-width="5" stroke-linejoin="round"/>
+  <polygon points="64,17 104,40 104,88 64,111 24,88 24,40" fill="none" stroke="#39c6ff" stroke-opacity="0.25" stroke-width="1.5"/>
+
+  <!-- encoches techniques -->
+  <g stroke="#39c6ff" stroke-width="3" stroke-linecap="round" opacity="0.85">
+    <line x1="64" y1="17" x2="64" y2="24"/>
+    <line x1="64" y1="104" x2="64" y2="111"/>
+  </g>
+
+  <!-- orbite inclinée -->
+  <ellipse cx="64" cy="64" rx="42" ry="15" fill="none" stroke="url(#orbit)" stroke-width="3" transform="rotate(-24 64 64)"/>
+
+  <!-- étoile de navigation à 4 branches -->
+  <g filter="url(#glow)">
+    <path d="M64 26 L70.5 57.5 L96 64 L70.5 70.5 L64 102 L57.5 70.5 L32 64 L57.5 57.5 Z" fill="url(#star)"/>
+    <path d="M64 46 L67 61 L80 64 L67 67 L64 82 L61 67 L48 64 L61 61 Z" fill="#070b12" opacity="0.55"/>
+    <circle cx="64" cy="64" r="4" fill="#ffffff"/>
+  </g>
+
+  <!-- planète sur l'orbite -->
+  <circle cx="100.5" cy="46" r="5" fill="#ffd34d" filter="url(#glow)"/>
+</svg>
